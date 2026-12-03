@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isco Branding Studio — Smart Price &amp; Auto-PDF Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0B1120; color: #F8FAFC; line-height: 1.5; padding-bottom: 48px; }
+    .topbar { background: #0F172A; border-bottom: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
+    .brand-tag { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em; color: #FFFFFF; }
+    .pill { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 20px 16px; }
+    .hero { background: linear-gradient(145deg, #0F172A, #1E293B); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 22px 18px; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.35rem; line-height: 1.25; margin: 8px 0; color: #FFFFFF; }
+    .hero p { font-size: 0.88rem; color: #94A3B8; }
+    .card { background: #111827; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 0.98rem; color: #34D399; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    label { display: block; font-size: 0.8rem; color: #CBD5E1; margin-bottom: 5px; font-weight: 600; }
+    .txt-input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #334155; background: #0F172A; color: #FFFFFF; font-size: 0.92rem; margin-bottom: 12px; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 10px; background: #0F172A; border: 1px solid #1E293B; margin-bottom: 10px; cursor: pointer; }
+    .item-row.active { border-color: #10B981; background: rgba(16, 185, 129, 0.08); }
+    .item-title { font-weight: 700; font-size: 0.9rem; color: #F8FAFC; }
+    .item-sub { font-size: 0.76rem; color: #94A3B8; }
+    .item-price { font-weight: 800; font-size: 0.92rem; color: #34D399; white-space: nowrap; margin-left: 10px; }
+    .total-box { background: #0F172A; border: 1px solid #10B981; border-radius: 12px; padding: 16px; text-align: center; margin: 14px 0; }
+    .total-lbl { font-size: 0.78rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .total-val { font-size: 1.85rem; font-weight: 900; color: #FFFFFF; margin-top: 2px; }
+    .btn { width: 100%; padding: 14px; border-radius: 11px; border: none; font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-bottom: 10px; display: block; text-align: center; text-decoration: none; }
+    .btn-wa { background: #10B981; color: #06281E; }
+    .btn-pdf { background: #1E293B; color: #FFFFFF; border: 1px solid #475569; }
+    .promo-footer { background: linear-gradient(135deg, #064E3B, #0F172A); border: 1px solid #10B981; border-radius: 14px; padding: 18px; text-align: center; margin-top: 20px; }
+    .promo-footer h3 { font-size: 1.02rem; color: #FFFFFF; margin-bottom: 6px; }
+    .promo-footer p { font-size: 0.82rem; color: #D1FAE5; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-tag" id="live-brand-header">ISCO BRANDING STUDIO</div>
+    <span class="pill">LIVE SMART QUOTE DEMO</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">24-HOUR LAUNCH • ZERO HOSTING FEES</span>
+      <h1 id="live-hero-title">Turn WhatsApp Visitors Into Paying Customers Automatically</h1>
+      <p>Try this live interactive demo: type your business name below, tap items to calculate an instant quote, and download an official branded PDF brochure in 1 click.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Preview Your Brand Name Live</h2>
+      <label for="biz-name">Your Business / Brand Name</label>
+      <input type="text" class="txt-input" id="biz-name" value="Luxe Glow Skincare Lagos" placeholder="Type your business name..." />
+
+      <label for="cust-name">Customer Name (For PDF &amp; WhatsApp Quote)</label>
+      <input type="text" class="txt-input" id="cust-name" value="Chioma Adeyemi" placeholder="Enter customer name..." />
+    </section>
+
+    <section class="card">
+      <h2>2. Tap Items to Build Instant Quote</h2>
+      <div id="items-list"></div>
+
+      <div class="total-box">
+        <div class="total-lbl">Estimated Total (NGN)</div>
+        <div class="total-val" id="total-display">₦0</div>
+      </div>
+
+      <button type="button" class="btn btn-wa" id="wa-btn">Send Instant Order to WhatsApp →</button>
+      <button type="button" class="btn btn-pdf" id="pdf-btn">Download Branded PDF Quote (.pdf)</button>
+    </section>
+
+    <section class="promo-footer">
+      <h3>Want This Exact Smart Link Built For Your Business?</h3>
+      <p>Built &amp; deployed in 24 hours by <strong>Isco Branding Studio</strong> in your exact brand colors — <strong>₦45,000 flat</strong> (Zero monthly fees).</p>
+      <a href="https://instagram.com" class="btn btn-wa" id="book-slot-btn">DM "READY" on Instagram to Claim 1 of 10 Slots</a>
+    </section>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+
+      // Replace with your own WhatsApp number next week (international format without +)
+      const STUDIO_WHATSAPP = "2348000000000";
+
+      const catalog = Array.of(
+        { id: "p1", name: "Signature Starter Bundle", desc: "Best-selling core package + priority delivery", price: 25000, selected: true },
+        { id: "p2", name: "VIP Executive Upgrade", desc: "Full customization + express 24hr dispatch", price: 45000, selected: true },
+        { id: "p3", name: "Lagos Same-Day Rider Delivery", desc: "Island & Mainland insured doorstep delivery", price: 5000, selected: false },
+        { id: "p4", name: "Gift Box & Custom Packaging", desc: "Luxury branded ribbon box + thank-you card", price: 8500, selected: false }
+      );
+
+      const bizInput = document.getElementById("biz-name");
+      const custInput = document.getElementById("cust-name");
+      const headerEl = document.getElementById("live-brand-header");
+      const listEl = document.getElementById("items-list");
+      const totalEl = document.getElementById("total-display");
+
+      function formatNaira(n) {
+        return "₦" + Number(n || 0).toLocaleString("en-NG");
+      }
+
+      function getSelected() {
+        return catalog.filter((item) => item.selected);
+      }
+
+      function getTotal() {
+        return getSelected().reduce((sum, item) => sum + item.price, 0);
+      }
+
+      function renderCatalog() {
+        listEl.innerHTML = "";
+        catalog.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "item-row" + (item.selected ? " active" : "");
+          row.innerHTML =
+            "<div><div class='item-title'>" + (item.selected ? "✓ " : "+ ") + item.name + "</div>" +
+            "<div class='item-sub'>" + item.desc + "</div></div>" +
+            "<div class='item-price'>" + formatNaira(item.price) + "</div>";
+          row.addEventListener("click", () => {
+            item.selected = !item.selected;
+            renderCatalog();
+          });
+          listEl.appendChild(row);
+        });
+        totalEl.textContent = formatNaira(getTotal());
+      }
+
+      bizInput.addEventListener("input", () => {
+        const val = bizInput.value.trim();
+        headerEl.textContent = val ? val.toUpperCase() : "ISCO BRANDING STUDIO";
+      });
+
+      document.getElementById("wa-btn").addEventListener("click", () => {
+        const biz = bizInput.value.trim() || "Isco Branding Studio";
+        const cust = custInput.value.trim() || "Valued Customer";
+        const chosen = getSelected();
+        if (!chosen.length) {
+          alert("Please tap at least one item to build your quote.");
+          return;
+        }
+        const lines = chosen.map((i) => "- " + i.name + ": NGN " + i.price.toLocaleString("en-US")).join("%0A");
+        const msg =
+          "Hello " + encodeURIComponent(biz) + "!%0A%0A" +
+          "My name is " + encodeURIComponent(cust) + ". Here is my instant order quote:%0A" +
+          lines + "%0A%0A" +
+          "*Total: NGN " + getTotal().toLocaleString("en-US") + "*%0A" +
+          "Please send payment details to confirm!";
+        window.open("https://wa.me" + STUDIO_WHATSAPP + "?text=" + msg, "_blank");
+      });
+          // Zero-dependency Vector PDF Quote Generator
+      function escPdf(s) {
+        return String(s || "").replace(/[^\x20-\x7E]/g, "-").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+      }
+
+      document.getElementById("pdf-btn").addEventListener("click", () => {
+        const biz = bizInput.value.trim() || "Isco Branding Studio";
+        const cust = custInput.value.trim() || "Valued Customer";
+        const chosen = getSelected();
+        if (!chosen.length) {
+          alert("Please tap at least one item before downloading your PDF quote.");
+          return;
+        }
+
+        const cmds = Array.of();
+        cmds.push("q 0.06 0.09 0.16 rg 0 695 612 97 re f Q");
+        cmds.push("q 0.06 0.73 0.51 rg 0 691 612 4 re f Q");
+        cmds.push("BT /F2 9 Tf 0.20 0.83 0.60 rg 40 760 Td (OFFICIAL INSTANT QUOTE & PROFORMA INVOICE) Tj ET");
+        cmds.push("BT /F2 18 Tf 1 1 1 rg 40 735 Td (" + escPdf(biz.toUpperCase()) + ") Tj ET");
+        cmds.push("BT /F1 9.5 Tf 0.80 0.85 0.92 rg 40 715 Td (Prepared for: " + escPdf(cust) + "  |  Date: " + escPdf(new Date().toDateString()) + ") Tj ET");
+
+        let y = 650;
+        cmds.push("q 0.94 0.96 0.98 rg 40 " + (y - 22) + " 532 24 re f Q");
+        cmds.push("BT /F2 9.5 Tf 0.06 0.09 0.16 rg 50 " + (y - 14) + " Td (SELECTED ITEM / PACKAGE) Tj ET");
+        cmds.push("BT /F2 9.5 Tf 0.06 0.09 0.16 rg 440 " + (y - 14) + " Td (AMOUNT (NGN)) Tj ET");
+        y -= 26;
+
+        chosen.forEach((item) => {
+          cmds.push("q 0.85 0.88 0.92 RG 0.6 w 40 " + (y - 24) + " 532 24 re S Q");
+          cmds.push("BT /F1 9.5 Tf 0.12 0.16 0.24 rg 50 " + (y - 16) + " Td (" + escPdf(item.name) + ") Tj ET");
+          cmds.push("BT /F2 9.5 Tf 0.06 0.09 0.16 rg 440 " + (y - 16) + " Td (NGN " + escPdf(item.price.toLocaleString("en-US")) + ") Tj ET");
+          y -= 24;
+        });
+
+        y -= 18;
+        cmds.push("q 0.93 0.99 0.96 rg 0.06 0.73 0.51 RG 1.2 w 40 " + (y - 34) + " 532 34 re B Q");
+        cmds.push("BT /F2 11 Tf 0.02 0.47 0.34 rg 52 " + (y - 21) + " Td (TOTAL QUOTE PAYABLE: NGN " + escPdf(getTotal().toLocaleString("en-US")) + ") Tj ET");
+
+        cmds.push("BT /F1 8.5 Tf 0.45 0.50 0.58 rg 40 50 Td (Powered by Isco Branding Studio • Custom Smart Quote & Brand Systems) Tj ET");
+
+        const stream = cmds.join("\n");
+        const lb = String.fromCharCode(91);
+        const rb = String.fromCharCode(93);
+        const objs = Array.of(
+          "<< /Type /Catalog /Pages 2 0 R >>",
+          "<< /Type /Pages /Kids " + lb + "5 0 R" + rb + " /Count 1 >>",
+          "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+          "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+          "<< /Type /Page /Parent 2 0 R /MediaBox " + lb + "0 0 612 792" + rb + " /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>",
+          "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream"
+        );
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = new Array(1);
+        objs.forEach((b, idx) => {
+          offsets.push(pdf.length);
+          pdf += (idx + 1) + " 0 obj\n" + b + "\nendobj\n";
+        });
+        const xref = pdf.length;
+        pdf += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n";
+        for (let i = 1; i <= objs.length; i++) {
+          pdf += String(offsets.at(i)).padStart(10, "0") + " 00000 n \n";
+        }
+        pdf += "trailer\n<< /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+
+        const blob = new Blob(Array.of(pdf), { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = biz.replace(/[^a-zA-Z0-9]/g, "-") + "-Quote.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      });
+
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
